@@ -1,0 +1,31 @@
+{
+  "name": "payments-agent-demo",
+  "version": "0.1.0",
+  "description": "Demo MCP server that lets AI agents query several payment providers (Adyen, ProcessOut, EBANX, dLocal) and an internal orders database, routing by payment method. Mock data only.",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/server.js",
+  "bin": {
+    "payments-agent-demo": "dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --no-warnings dist/server.js",
+    "dev": "tsc -p tsconfig.json && node --no-warnings dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "smoke": "npm run build && node --no-warnings scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
